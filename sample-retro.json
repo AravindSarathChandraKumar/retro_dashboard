@@ -1,0 +1,44 @@
+{
+  "rose": [
+    {
+      "id": 1,
+      "text": "Deployment automation improved significantly"
+    },
+    {
+      "id": 2,
+      "text": "Team collaboration was excellent this sprint"
+    },
+    {
+      "id": 3,
+      "text": "Code review process is working smoothly"
+    }
+  ],
+  "thorn": [
+    {
+      "id": 4,
+      "text": "MQ retry failures during peak traffic"
+    },
+    {
+      "id": 5,
+      "text": "Documentation needs improvement"
+    },
+    {
+      "id": 6,
+      "text": "Testing environment was unstable"
+    }
+  ],
+  "bud": [
+    {
+      "id": 7,
+      "text": "Investigate AI log monitoring solutions"
+    },
+    {
+      "id": 8,
+      "text": "Explore microservices architecture"
+    },
+    {
+      "id": 9,
+      "text": "Consider implementing automated testing"
+    }
+  ]
+}
