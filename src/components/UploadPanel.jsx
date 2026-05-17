@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
 const UploadPanel = ({ onUpload, onExport }) => {
   const fileInputRef = useRef(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [showExportMenu, setShowExportMenu] = useState(false);
 
   const handleFileChange = (e) => {
@@ -10,8 +10,8 @@ const UploadPanel = ({ onUpload, onExport }) => {
     if (!file) return;
 
     // Check if file is JSON
-    if (!file.name.endsWith('.json')) {
-      setError('Please upload a valid JSON file');
+    if (!file.name.endsWith(".json")) {
+      setError("Please upload a valid JSON file");
       return;
     }
 
@@ -19,28 +19,30 @@ const UploadPanel = ({ onUpload, onExport }) => {
     reader.onload = (event) => {
       try {
         const jsonData = JSON.parse(event.target.result);
-        
+
         // Validate JSON structure
         if (!jsonData.rose || !jsonData.thorn || !jsonData.bud) {
-          setError('Invalid JSON structure. Expected "rose", "thorn", and "bud" arrays.');
+          setError(
+            'Invalid JSON structure. Expected "rose", "thorn", and "bud" arrays.',
+          );
           return;
         }
 
-        setError('');
+        setError("");
         onUpload(jsonData);
       } catch (err) {
-        setError('Invalid JSON file. Please check the file format.');
+        setError("Invalid JSON file. Please check the file format.");
       }
     };
 
     reader.onerror = () => {
-      setError('Error reading file. Please try again.');
+      setError("Error reading file. Please try again.");
     };
 
     reader.readAsText(file);
-    
+
     // Reset input so same file can be uploaded again
-    e.target.value = '';
+    e.target.value = "";
   };
 
   const handleUploadClick = () => {
@@ -60,7 +62,8 @@ const UploadPanel = ({ onUpload, onExport }) => {
             🔨 Bobuilder's RetroDashboard
           </h1>
           <p className="text-gray-600">
-            Upload a JSON file to create your collaborative Rose–Thorn–Bud retrospective board
+            Upload a JSON file to create your collaborative Rose–Thorn–Bud
+            retrospective board
           </p>
         </div>
 
@@ -101,10 +104,10 @@ const UploadPanel = ({ onUpload, onExport }) => {
                   clipRule="evenodd"
                 />
               </svg>
-              Export JSON
+              Export Report
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className={`h-4 w-4 transition-transform ${showExportMenu ? 'rotate-180' : ''}`}
+                className={`h-4 w-4 transition-transform ${showExportMenu ? "rotate-180" : ""}`}
                 viewBox="0 0 20 20"
                 fill="currentColor"
               >
@@ -120,7 +123,7 @@ const UploadPanel = ({ onUpload, onExport }) => {
               <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-10">
                 <div className="py-1">
                   <button
-                    onClick={() => handleExportClick('all')}
+                    onClick={() => handleExportClick("all")}
                     className="w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center gap-3"
                   >
                     <svg
@@ -132,13 +135,17 @@ const UploadPanel = ({ onUpload, onExport }) => {
                       <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
                     </svg>
                     <div>
-                      <div className="font-semibold text-gray-800">Export All</div>
-                      <div className="text-xs text-gray-500">Board + Action Items</div>
+                      <div className="font-semibold text-gray-800">
+                        Export All
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Board + Action Items
+                      </div>
                     </div>
                   </button>
-                  
+
                   <button
-                    onClick={() => handleExportClick('board')}
+                    onClick={() => handleExportClick("board")}
                     className="w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center gap-3"
                   >
                     <svg
@@ -150,13 +157,17 @@ const UploadPanel = ({ onUpload, onExport }) => {
                       <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 100 4v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2a2 2 0 100-4V6z" />
                     </svg>
                     <div>
-                      <div className="font-semibold text-gray-800">Export Board Only</div>
-                      <div className="text-xs text-gray-500">Rose, Thorn, Bud</div>
+                      <div className="font-semibold text-gray-800">
+                        Export Board Only
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Rose, Thorn, Bud
+                      </div>
                     </div>
                   </button>
-                  
+
                   <button
-                    onClick={() => handleExportClick('actions')}
+                    onClick={() => handleExportClick("actions")}
                     className="w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center gap-3"
                   >
                     <svg
@@ -172,8 +183,12 @@ const UploadPanel = ({ onUpload, onExport }) => {
                       />
                     </svg>
                     <div>
-                      <div className="font-semibold text-gray-800">Export Action Items</div>
-                      <div className="text-xs text-gray-500">Action Items only</div>
+                      <div className="font-semibold text-gray-800">
+                        Export Action Items
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Action Items only
+                      </div>
                     </div>
                   </button>
                 </div>
